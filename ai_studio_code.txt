@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naoya Takeda | Portfolio</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: '#FF5722',
+                        'accent-hover': '#E64A19',
+                        bg: '#050505'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        
+        body {
+            background-color: #050505;
+            color: #f5f5f5;
+            font-family: 'Inter', 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF5722; }
+
+        /* Utilities */
+        .text-gradient {
+            background: linear-gradient(to right, #FF5722, #FFC107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="selection:bg-accent selection:text-white antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full px-6 md:px-10 py-5 flex justify-between items-center z-50 transition-all duration-300">
+        <h1 class="text-xl font-bold tracking-[3px] text-white">
+            N<span class="text-accent">.</span>TAKEDA
+        </h1>
+        <ul class="hidden md:flex list-none gap-8">
+            <li><a href="#top" class="text-sm font-medium text-gray-400 hover:text-white transition-colors uppercase tracking-wider">Top</a></li>
+            <li><a href="#about" class="text-sm font-medium text-gray-400 hover:text-white transition-colors uppercase tracking-wider">About</a></li>
+            <li><a href="#projects" class="text-sm font-medium text-gray-400 hover:text-white transition-colors uppercase tracking-wider">Projects</a></li>
+            <li><a href="#contact" class="text-sm font-medium text-gray-400 hover:text-white transition-colors uppercase tracking-wider">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/seed/chaos/1920/1080?blur=2" alt="Background" class="w-full h-full object-cover opacity-30 scale-105 animate-[pulse_10s_ease-in-out_infinite]" referrerpolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#050505]/80 to-[#050505]"></div>
+        </div>
+        <div class="relative z-10 text-center px-5 max-w-5xl mx-auto reveal active">
+            <h2 class="text-6xl md:text-8xl lg:text-9xl font-black leading-[0.9] mb-6 tracking-tighter">
+                EMBRACE<br />
+                <span class="text-gradient">THE CHAOS.</span>
+            </h2>
+            <p class="text-lg md:text-2xl text-gray-400 font-medium max-w-2xl mx-auto leading-relaxed mt-8">
+                綺麗事じゃない。ヒッチハイクからAI自動化まで、<br class="hidden md:block"/>
+                泥臭く「オモシロイ」を形にする。
+            </p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-5 max-w-6xl mx-auto relative z-10">
+        <div class="mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold uppercase tracking-widest mb-4">About Me</h2>
+            <div class="w-20 h-1 bg-accent"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="md:col-span-2 glass-card p-8 md:p-10 relative overflow-hidden group reveal">
+                <img src="https://picsum.photos/seed/journey/800/600" alt="Journey" class="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:opacity-20 transition-opacity duration-700" referrerpolicy="no-referrer" />
+                <div class="relative z-10">
+                    <i data-lucide="flame" class="text-accent mb-6 w-10 h-10"></i>
+                    <h3 class="text-2xl font-bold mb-4">泥臭さと葛藤の軌跡</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        ただの優等生じゃありません。ヒッチハイクでの行き当たりばったりの旅、ゼロから泥まみれで作ったサウナ、そして時に鬱を経験し、24歳で<span class="text-accent font-bold">ADHD</span>という自分の特性と向き合ったこと。そのすべての葛藤と泥臭い経験が、今の僕の原動力です。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-card p-8 relative overflow-hidden group reveal delay-100">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-colors duration-500"></div>
+                <i data-lucide="brain" class="text-blue-400 mb-6 w-10 h-10"></i>
+                <h3 class="text-xl font-bold mb-4">社会学 × AIハック</h3>
+                <p class="text-gray-400">
+                    大学では社会学（災害社会学や比較社会論）の視点から人間の根源的な営みを学びつつ、実務では最先端のAI（Dify等）を使ってビジネスの現場をハックしています。
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-card p-8 relative overflow-hidden group reveal">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl group-hover:bg-purple-500/20 transition-colors duration-500"></div>
+                <i data-lucide="code" class="text-purple-400 mb-6 w-10 h-10"></i>
+                <h3 class="text-xl font-bold mb-4">次なる舞台へ</h3>
+                <p class="text-gray-400">
+                    2026年4月からは事業開発・コンサルティングセールスの舞台へ。型破りなアプローチで、ビジネスの次の一手を手助けします。
+                </p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="md:col-span-2 glass-card p-8 md:p-10 relative overflow-hidden group flex flex-col justify-center reveal delay-100">
+                <img src="https://picsum.photos/seed/fitness/800/400" alt="Fitness" class="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:opacity-20 transition-opacity duration-700" referrerpolicy="no-referrer" />
+                <div class="relative z-10 flex flex-col md:flex-row items-start gap-6">
+                    <i data-lucide="dumbbell" class="text-emerald-400 shrink-0 w-12 h-12"></i>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">己の肉体もハック中</h3>
+                        <p class="text-gray-300 text-lg">
+                            現在、4月のモデルジャパン（ベストボディ）千葉大会に向けて、1日1800kcalのPFC管理で肉体を極限まで追い込んでいます。決めた目標に対するストイックなコミットメントの証明です。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-5 max-w-6xl mx-auto">
+        <div class="mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold uppercase tracking-widest mb-4">Projects</h2>
+            <div class="w-20 h-1 bg-accent"></div>
+        </div>
+
+        <div class="space-y-24">
+            <!-- Project 1 -->
+            <div class="flex flex-col md:flex-row gap-10 items-center reveal">
+                <div class="w-full md:w-1/2 relative group overflow-hidden rounded-2xl aspect-video">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                    <img src="https://picsum.photos/seed/ai-sns/1000/600" alt="Project 1" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" referrerpolicy="no-referrer" />
+                </div>
+                <div class="w-full md:w-1/2 space-y-6">
+                    <span class="text-accent font-mono text-xl font-bold">01.</span>
+                    <h3 class="text-3xl font-bold leading-tight">AI×SNS運用ワークフロー構築</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed">BBQブランドのSNS運用において、Difyを用いたコンテンツ自動生成ワークフローを構築。最新のAI技術を使い、クリエイティブと効率化を両立させる仕組み作りを実践しています。</p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm text-gray-300">AI</span>
+                        <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm text-gray-300">Dify</span>
+                        <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm text-gray-300">SNS Marketing</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="flex flex-col md:flex-row-reverse gap-10 items-center reveal">
+                <div class="w-full md:w-1/2 relative group overflow-hidden rounded-2xl aspect-video">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                    <img src="https://picsum.photos/seed/marketing/1000/600" alt="Project 2" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" referrerpolicy="no-referrer" />
+                </div>
+                <div class="w-full md:w-1/2 space-y-6">
+                    <span class="text-accent font-mono text-xl font-bold">02.</span>
+                    <h3 class="text-3xl font-bold leading-tight">Web制作会社での泥臭いマーケティング支援</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed">滋賀県のWeb制作会社での実務を通じ、現場のテレマーケティングから顧客の課題解決まで、地に足の着いた泥臭いマーケティング支援を経験。綺麗な戦略だけでなく、泥をすする実行力を磨きました。</p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm text-gray-300">Marketing</span>
+                        <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm text-gray-300">Sales</span>
+                        <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm text-gray-300">Web</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="flex flex-col md:flex-row gap-10 items-center reveal">
+                <div class="w-full md:w-1/2 relative group overflow-hidden rounded-2xl aspect-video">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                    <img src="https://picsum.photos/seed/bodybuild/1000/600" alt="Project 3" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" referrerpolicy="no-referrer" />
+                </div>
+                <div class="w-full md:w-1/2 space-y-6">
+                    <span class="text-accent font-mono text-xl font-bold">03.</span>
+                    <h3 class="text-3xl font-bold leading-tight">己の肉体改造（モデルジャパン出場）</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed">目標達成のための究極の自己管理プロジェクト。徹底したカロリー・PFC管理とトレーニングを通じ、決めた目標に対してストイックにコミットし続けるマインドを体現しています。</p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm text-gray-300">Self-Management</span>
+                        <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm text-gray-300">Fitness</span>
+                        <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm text-gray-300">Commitment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-5 relative overflow-hidden">
+        <div class="absolute inset-0 bg-accent opacity-5"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10 reveal">
+            <h2 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-8">
+                Let's <span class="text-gradient">Talk.</span>
+            </h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                AI導入の相談、事業開発のアイデア、あるいはサウナや筋トレの話でも。<br/>
+                僕の「泥臭さ」と「テクノロジー」の掛け合わせに興味を持っていただけたら、ぜひお気軽にご連絡ください。
+            </p>
+            <a href="https://twitter.com/your_twitter_id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-10 py-5 bg-white text-black text-lg font-bold rounded-full hover:bg-accent hover:text-white transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,87,34,0.3)]">
+                <i data-lucide="mail" class="w-6 h-6"></i>
+                X (Twitter) でメッセージを送る
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/10 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 Naoya Takeda. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-[#050505]/80', 'backdrop-blur-md', 'border-b', 'border-white/10');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-[#050505]/80', 'backdrop-blur-md', 'border-b', 'border-white/10');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
